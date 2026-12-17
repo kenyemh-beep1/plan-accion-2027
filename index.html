@@ -1304,13 +1304,21 @@
 
     let touchStartX = 0;
     let touchStartY = 0;
+    let isTouchInsideScrollable = false;
+
     document.addEventListener("touchstart", e => {
       if (!e.touches || !e.touches[0]) return;
+      // Si el toque empieza dentro de la tabla Gantt con scroll horizontal, no activamos el swipe de diapositiva
+      isTouchInsideScrollable = Boolean(e.target.closest(".overflow-x-auto"));
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
     }, { passive: true });
 
     document.addEventListener("touchend", e => {
+      if (isTouchInsideScrollable) {
+        isTouchInsideScrollable = false;
+        return;
+      }
       if (!e.changedTouches || !e.changedTouches[0]) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
