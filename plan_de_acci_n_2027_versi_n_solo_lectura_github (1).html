@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAN DE ACCIÓN 2027 — ARQUITECTURA E INTERIORISMO</title>
+
+  <!-- Google Fonts: Playfair Display SC (700) + Plus Jakarta Sans / Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: "#431D1F",
+            espresso: "#2D1314",
+            walnut: "#6A3B28",
+            bronze: "#8F5A3A",
+            terracotta: "#B26A46",
+            stonewarm: "#C8B8A6",
+            alabaster: "#FAF7F4",
+            bone: "#FFFFFF",
+            cream: "#F2ECE5",
+            sand: "#DFD5C8",
+            ink: "#261B1A",
+            muted: "#6E5E5B",
+            olive: "#5C6B4B"
+          },
+          fontFamily: {
+            display: ['"Playfair Display SC"', "Georgia", "serif"],
+            sans: ['"Plus Jakarta Sans"', "Inter", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    }
+
+    .cover-title {
+      font-family: "Playfair Display SC", Georgia, serif;
+      font-weight: 700;
+      color: #C8B8A6;
+      letter-spacing: 0.08em;
+      font-size: clamp(2.1rem, 5.4vw, 4.25rem);
+      line-height: 1.08;
+      text-transform: uppercase;
+    }
+
+    .cover-subtitle {
+      margin-top: 0.75rem;
+      color: rgba(200, 184, 166, 0.72);
+      font-size: clamp(0.68rem, 1.15vw, 0.92rem);
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .slide-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #6E5E5B;
+      margin-bottom: 0.3rem;
+    }
+
+    .slide-heading {
+      font-family: "Playfair Display SC", Georgia, serif;
+      font-weight: 700;
+      color: #431D1F;
+      letter-spacing: 0.08em;
+      font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .card-numeral {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 400;
+      font-size: clamp(2.25rem, 3.5vw, 3.25rem);
+      line-height: 1;
+      color: #C89B7B;
+      letter-spacing: -0.02em;
+    }
+
+    @keyframes slideFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .slide-anim {
+      animation: slideFadeIn 0.28s ease-out both;
+    }
+
+    /* Subtle custom scrollbars */
+    .soft-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .soft-scroll::-webkit-scrollbar-track {
+      background: #F2ECE5;
+      border-radius: 999px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb {
+      background: #C8B8A6;
+      border-radius: 999px;
+    }
+    .soft-scroll::-webkit-scrollbar-thumb:hover {
+      background: #8F5A3A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-alabaster text-ink">
+
+  <!-- Top Navigation & Progress Bar (Solo lectura) -->
+  <header class="sticky top-0 z-30 bg-bone/95 backdrop-blur border-b border-sand px-4 sm:px-8 py-2.5">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full bg-burgundy shrink-0"></span>
+        <span class="text-xs sm:text-sm font-semibold tracking-wide text-espresso truncate">
+          PLAN DE ACCIÓN 2027 · BIOFLEX / CASA REYES
+        </span>
+      </div>
+
+      <!-- Slide Stepper Dots -->
+      <nav aria-label="Diapositivas" class="hidden md:flex items-center gap-1.5" id="slideDots"></nav>
+
+      <!-- Prev / Counter / Next Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="prevSlide()"
+          aria-label="Diapositiva anterior"
+          class="px-3 py-1.5 rounded-lg border border-sand bg-cream text-espresso text-xs font-semibold hover:bg-sand/70 transition-colors cursor-pointer"
+        >
+          ← Ant
+        </button>
+        <span id="slideCounter" class="text-xs font-semibold text-muted px-1.5 select-none">
+          01 / 08
+        </span>
+        <button
+          type="button"
+          onclick="nextSlide()"
+          aria-label="Siguiente diapositiva"
+          class="px-3 py-1.5 rounded-lg bg-burgundy text-white text-xs font-semibold hover:bg-espresso transition-colors cursor-pointer"
+        >
+          Sig →
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="max-w-7xl mx-auto mt-2 h-1 bg-cream rounded-full overflow-hidden">
+      <div id="progressBar" class="h-full bg-burgundy transition-all duration-300" style="width: 12.5%;"></div>
+    </div>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main id="slideStage" class="flex-1 flex flex-col justify-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-7"></main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <footer class="md:hidden sticky bottom-0 z-30 bg-bone/95 backdrop-blur border-t border-sand px-4 py-2.5">
+    <div class="flex items-center justify-between gap-2">
+      <button
+        type="button"
+        onclick="prevSlide()"
+        class="flex-1 py-2.5 rounded-xl border border-sand bg-cream text-espresso text-xs font-semibold active:scale-[0.99]"
+      >
+        ← Anterior
+      </button>
+      <span id="mobileSlideCounter" class="text-xs font-bold text-espresso px-2">01 / 08</span>
+      <button
+        type="button"
+        onclick="nextSlide()"
+        class="flex-1 py-2.5 rounded-xl bg-burgundy text-white text-xs font-semibold active:scale-[0.99]"
+      >
+        Siguiente →
+      </button>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal (Solo lectura) -->
+  <div
+    id="projectModal"
+    onclick="if (event.target === this) closeProjectModal();"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso/75 backdrop-blur-xs p-4"
+  >
+    <div class="bg-bone border border-sand rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto soft-scroll p-6 sm:p-7 shadow-xl">
+      <div class="flex items-start justify-between gap-4 border-b border-sand pb-4 mb-4">
+        <div>
+          <span id="modalCode" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-cream text-walnut mb-1.5"></span>
+          <h3 id="modalTitle" class="font-display font-bold text-xl sm:text-2xl text-espresso uppercase"></h3>
+          <p id="modalLocation" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          aria-label="Cerrar detalle"
+          class="w-8 h-8 rounded-full bg-cream hover:bg-sand text-espresso font-bold text-sm flex items-center justify-center shrink-0 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="modalMediaBox" class="w-full h-48 sm:h-56 overflow-hidden rounded-xl mb-4"></div>
+
+      <div class="flex flex-wrap gap-2 mb-4">
+        <span id="modalQuarter" class="text-xs font-semibold px-3 py-1 rounded-full"></span>
+        <span id="modalStatus" class="text-xs font-semibold px-3 py-1 rounded-full border"></span>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-muted mb-1">Alcance</h4>
+          <p id="modalScope" class="text-ink leading-relaxed"></p>
+        </div>
+        <div class="bg-alabaster border border-sand/80 rounded-xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-burgundy mb-1">¿Qué sigue? / Pendiente RR</h4>
+          <p id="modalNext" class="text-ink leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-sand flex justify-end">
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="px-5 py-2 rounded-xl bg-burgundy text-white text-xs font-semibold hover:bg-espresso transition-colors cursor-pointer"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & SYNCHRONIZED MASTER DATA (24 PROJECTS · SOLO LECTURA)
+    // =========================================================================
+    const TOTAL_SLIDES = 8;
+    const MASTER_SHEET_URL = "https://docs.google.com/spreadsheets/d/1_O37i25T11PvjgW-cnclgdUwtm5xf6ZUJQM4fh3wryQ/edit?usp=sharing";
+
+    const BRAND_LOGOS = {
+      bioflex: "image_00a67d.png",
+      casaReyes: "image_00a620.png"
+    };
+
+    const AREA_PILLARS = [
+      {
+        num: "01",
+        title: "Interiorismo y Adecuación",
+        summary: "Diseño espacial, distribución, acabados y ambientación para oficinas, salas, áreas operativas, terrazas y cava."
+      },
+      {
+        num: "02",
+        title: "Mobiliario y Equipamiento",
+        summary: "Propuesta, selección y fabricación de piezas a medida y equipamiento funcional alineado a cada uso."
+      },
+      {
+        num: "03",
+        title: "Proyectos Técnicos y Auditoría",
+        summary: "Proyectos técnicos de adecuación y actualización continua de planos maestros en AutoCAD por auditoría."
+      },
+      {
+        num: "04",
+        title: "Gestión",
+        summary: "Levantamientos, cotizaciones, presentación a dirección, seguimiento de ejecución y cierres trimestrales."
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        id: 1,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Planos",
+        nombre: "Actualización de planos por auditoría BFX",
+        estatus: "Actualizado",
+        trimestre: "Todo el año",
+        meses: [1,1,1, 1,1,1, 1,1,1, 1,1,1],
+        alcance: "Levantamiento físico y actualización continua de planos maestros en AutoCAD por auditorías.",
+        siguiente: "Mantener actualización conforme a cambios físicos en planta y validar calendario de auditorías 2027.",
+        palette: ["#3A2825", "#6A4E43"],
+        customImage: "Actualización de planos por auditoría BFX.png"
+      },
+      {
+        id: 2,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Mantenimiento",
+        nombre: "Oficina RR y Terraza",
+        estatus: "En cotización",
+        trimestre: "Q1 2027",
+        meses: [1,1,1, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Mantenimiento general, retapizado de cojines en terraza y revisión/cambio de luminarias.",
+        siguiente: "Cerrar cotizaciones con proveedores y presentar a RR para autorización de ejecución.",
+        palette: ["#431D1F", "#8F5A3A"],
+        customImage: ""
+      },
+      {
+        id: 3,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "3er Nivel- Cocineta",
+        estatus: "Cotizado",
+        trimestre: "Q1 2027",
+        meses: [1,1,1, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Fabricación e instalación de cocineta en área de ampliación del 3er nivel.",
+        siguiente: "RR: Autorizar presupuesto y fecha de ejecución.",
+        palette: ["#5A3828", "#9E6B4B"],
+        customImage: "3er Nivel- Cocineta.webp"
+      },
+      {
+        id: 4,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "3er Nivel- Sala de juntas",
+        estatus: "En diseño",
+        trimestre: "Q2 2027",
+        meses: [0,0,0, 1,1,1, 0,0,0, 0,0,0],
+        alcance: "Replanteamiento de propuesta de interiorismo y distribución para sala de juntas en 3er nivel.",
+        siguiente: "Terminar replanteamiento, presentar propuesta a RR para visto bueno y pasar a cotización.",
+        palette: ["#3B2324", "#7D523E"],
+        customImage: "3er Nivel- Sala de juntas.jpg"
+      },
+      {
+        id: 5,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Aduana Producción",
+        estatus: "Por definir (Con propuesta)",
+        trimestre: "Pendiente RR",
+        meses: [0,0,0, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Remodelación de lavamanos y área de lavado en acceso a producción.",
+        siguiente: "RR: Revisar propuesta existente y definir si se autoriza para pasar a cotización.",
+        palette: ["#2F3532", "#5D6962"],
+        customImage: "Aduana Producción.png"
+      },
+      {
+        id: 6,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Salas Privadas",
+        estatus: "En cotización",
+        trimestre: "Q2 2027",
+        meses: [0,0,0, 1,1,1, 0,0,0, 0,0,0],
+        alcance: "Adecuación de interiorismo: plafón de madera, tratamiento de muro e iluminación.",
+        siguiente: "Cerrar cotización de carpintería/iluminación y presentar a RR para autorizar ejecución.",
+        palette: ["#472821", "#8C583A"],
+        customImage: "Salas Privadas.webp"
+      },
+      {
+        id: 7,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Mobiliario",
+        nombre: "Terraza Comedor",
+        estatus: "En diseño",
+        trimestre: "Q1 2027",
+        meses: [1,1,1, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Propuesta de equipamiento y mobiliario exterior en plastimadera para área de comedor.",
+        siguiente: "Cerrar selección/cotización de mobiliario y presentar propuesta a RR para autorización.",
+        palette: ["#4F3A27", "#9C734B"],
+        customImage: "Terraza Comedor.jpg"
+      },
+      {
+        id: 8,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Compuestos-(Oficinas, Comedor y Lab)",
+        estatus: "En diseño",
+        trimestre: "Q4 2027",
+        meses: [0,0,0, 0,0,0, 0,0,0, 1,1,1],
+        alcance: "Propuesta integral de interiorismo para oficinas, comedor y laboratorio integrando mobiliario existente.",
+        siguiente: "Detallar propuesta previa con inventario existente y presentar a RR para visto bueno.",
+        palette: ["#342E2B", "#6F5F54"],
+        customImage: "Compuestos-(Oficinas, Comedor y Lab).png"
+      },
+      {
+        id: 4,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "3er Nivel- Sala de juntas",
+        estatus: "En diseño",
+        trimestre: "Q2 2027",
+        meses: [0,0,0, 1,1,1, 0,0,0, 0,0,0],
+        alcance: "Replanteamiento de propuesta de interiorismo y distribución para sala de juntas en 3er nivel.",
+        siguiente: "Terminar replanteamiento, presentar propuesta a RR para visto bueno y pasar a cotización.",
+        palette: ["#3B2324", "#7D523E"],
+        customImage: "3er Nivel- Sala de juntas_3.jpg"
+      },
+      {
+        id: 5,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Aduana Producción",
+        estatus: "Por definir (Con propuesta)",
+        trimestre: "Pendiente RR",
+        meses: [0,0,0, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Remodelación de lavamanos y área de lavado en acceso a producción.",
+        siguiente: "RR: Revisar propuesta existente y definir si se autoriza para pasar a cotización.",
+        palette: ["#2F3532", "#5D6962"],
+        customImage: "Aduana Producción_3.png"
+      },
+      {
+        id: 6,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Salas Privadas",
+        estatus: "En cotización",
+        trimestre: "Q2 2027",
+        meses: [0,0,0, 1,1,1, 0,0,0, 0,0,0],
+        alcance: "Adecuación de interiorismo: plafón de madera, tratamiento de muro e iluminación.",
+        siguiente: "Cerrar cotización de carpintería/iluminación y presentar a RR para autorizar ejecución.",
+        palette: ["#472821", "#8C583A"],
+        customImage: "Salas Privadas_3.webp"
+      },
+      {
+        id: 7,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Mobiliario",
+        nombre: "Terraza Comedor",
+        estatus: "En diseño",
+        trimestre: "Q1 2027",
+        meses: [1,1,1, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Propuesta de equipamiento y mobiliario exterior en plastimadera para área de comedor.",
+        siguiente: "Cerrar selección/cotización de mobiliario y presentar propuesta a RR para autorización.",
+        palette: ["#4F3A27", "#9C734B"],
+        customImage: "Terraza Comedor_3.jpg"
+      },
+      {
+        id: 8,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Compuestos-(Oficinas, Comedor y Lab)",
+        estatus: "En diseño",
+        trimestre: "Q4 2027",
+        meses: [0,0,0, 0,0,0, 0,0,0, 1,1,1],
+        alcance: "Propuesta integral de interiorismo para oficinas, comedor y laboratorio integrando mobiliario existente.",
+        siguiente: "Detallar propuesta previa con inventario existente y presentar a RR para visto bueno.",
+        palette: ["#342E2B", "#6F5F54"],
+        customImage: "Compuestos-(Oficinas, Comedor y Lab)_3.png"
+      },
+      {
+        id: 9,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Redistribución-Enfermería",
+        estatus: "Sin empezar",
+        trimestre: "Q2 2027",
+        meses: [0,0,0, 1,1,1, 0,0,0, 0,0,0],
+        alcance: "Redistribución funcional del espacio actual de enfermería.",
+        siguiente: "Validar requerimientos operativos con RH y encargado de enfermería antes de iniciar levantamiento y diseño.",
+        palette: ["#393736", "#746B64"],
+        customImage: ""
+      },
+      {
+        id: 10,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Sala Roble",
+        estatus: "Sin empezar",
+        trimestre: "Q3 2027",
+        meses: [0,0,0, 0,0,0, 1,1,1, 0,0,0],
+        alcance: "Propuesta de interiorismo/ajuste: control solar (celosía/persianas), cierre de bodega con tablaroca y propuesta de sala de conferencia en tapanco. Propuesta integral.",
+        siguiente: "Confirmar con RR prioridad y alcance para arrancar levantamiento y propuesta integral.",
+        palette: ["#4A2D22", "#8E5E3E"],
+        customImage: "Sala Roble.png"
+      },
+      {
+        id: 11,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Proyecto técnico",
+        nombre: "Compuestos-Cuarto de máquinas",
+        estatus: "Sin empezar",
+        trimestre: "Q4 2027",
+        meses: [0,0,0, 0,0,0, 0,0,0, 1,1,1],
+        alcance: "Proyecto arquitectónico y adecuación técnica del cuarto de máquinas en Compuestos.",
+        siguiente: "Definir requerimientos técnicos con ingeniería/mantenimiento y confirmar fecha de arranque con RR y validar disponibilidad presupuestal con RR.",
+        palette: ["#2A2827", "#59534E"],
+        customImage: ""
+      },
+      {
+        id: 12,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Biokem- Oficinas",
+        estatus: "Sin empezar",
+        trimestre: "Q1 2027",
+        meses: [1,1,1, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Propuesta integral de interiorismo para aprobación de RR.",
+        siguiente: "Confirmar con RR alcance específico.",
+        palette: ["#431D1F", "#7A4938"],
+        customImage: ""
+      },
+      {
+        id: 13,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Interiorismo",
+        nombre: "Salas de juntas y capacitación - Edificio TH",
+        estatus: "En diseño",
+        trimestre: "Q2 2027",
+        meses: [0,0,0, 1,1,1, 0,0,0, 0,0,0],
+        alcance: "Propuesta integral de interiorismo para dos salas en Edificio TH (Sala de Juntas \"Olga y Benjamín\" y sala de capacitación), considerando distribución, mobiliario/equipamiento de apoyo, ambientación sobria y acabados acordes al uso operativo.",
+        siguiente: "Consolidar requerimientos de uso y gestión con áreas involucradas, presentar avance de diseño a RR para visto bueno y pasar a cotización.",
+        palette: ["#3E1E20", "#86543B"],
+        customImage: "Salas de juntas y capacitación - Edificio TH.png"
+      },
+      {
+        id: 14,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Mantenimiento",
+        nombre: "Mantenimiento de oficinas Agriflex",
+        estatus: "En cotización",
+        trimestre: "Q1 2027",
+        meses: [1,1,1, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Cotización y supervisión de limpieza e impermeabilización por goteras en azotea y domos de oficinas Agriflex.",
+        siguiente: "Integrar cotizaciones de impermeabilización/limpieza, presentar a RR para autorización y supervisar ejecución en Q1 2027.",
+        palette: ["#353230", "#6B5D52"],
+        customImage: ""
+      },
+      {
+        id: 15,
+        sede: "BFX",
+        sedeLabel: "Bioflex · BFX",
+        codigo: "BFX_Proyecto técnico",
+        nombre: "Edificio TH (Proyecto técnico e interiorismo)",
+        estatus: "Por definir",
+        trimestre: "Pendiente RR",
+        meses: [0,0,0, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Proyecto ejecutivo y propuesta de interiorismo ya desarrollados para el Edificio TH, con obra detenida en espera de instrucción para retomar.",
+        siguiente: "RR: Definir fecha o condición para retomar la ejecución de obra y validar si el proyecto ejecutivo/interiorismo requiere ajustes al arranque.",
+        palette: ["#431D1F", "#8F5A3A"],
+        customImage: "Edificio TH (Proyecto técnico e interiorismo).jpg"
+      },
+      {
+        id: 16,
+        sede: "CR-RLP",
+        sedeLabel: "Rancho La Patiña · CR-RLP",
+        codigo: "CR-RLP_Interiorismo",
+        nombre: "Cava RLP",
+        estatus: "En cotización",
+        trimestre: "Q1 2027",
+        meses: [1,1,1, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Adecuación de cava: instalación de AC, mueble de barra en 'X' para vino, cajillo de madera y colocación de cabezas de toro.",
+        siguiente: "Cerrar cotizaciones pendientes y presentar a RR para autorización de ejecución.",
+        palette: ["#3B191B", "#7C422E"],
+        customImage: ""
+      },
+      {
+        id: 17,
+        sede: "CR-RLP",
+        sedeLabel: "Rancho La Patiña · CR-RLP",
+        codigo: "CR-RLP_Interiorismo",
+        nombre: "Terraza Pista Hípica",
+        estatus: "Sin empezar",
+        trimestre: "Q3 2027",
+        meses: [0,0,0, 0,0,0, 1,1,1, 0,0,0],
+        alcance: "Propuesta de interiorismo y ambientación para terraza de pista hípica.",
+        siguiente: "Definir alcance/estilo con RR y arrancar levantamiento y diseño.",
+        palette: ["#563826", "#9E704C"],
+        customImage: ""
+      },
+      {
+        id: 18,
+        sede: "CR-RLP",
+        sedeLabel: "Rancho La Patiña · CR-RLP",
+        codigo: "CR-RLP_Interiorismo",
+        nombre: "Terraza Ruedo",
+        estatus: "Sin empezar",
+        trimestre: "Q3 2027",
+        meses: [0,0,0, 0,0,0, 1,1,1, 0,0,0],
+        alcance: "Propuesta de interiorismo y ambientación para terraza de ruedo.",
+        siguiente: "Definir alcance/estilo con RR y arrancar levantamiento y diseño.",
+        palette: ["#4E2B20", "#955E3E"],
+        customImage: ""
+      },
+      {
+        id: 19,
+        sede: "CR-RLP",
+        sedeLabel: "Rancho La Patiña · CR-RLP",
+        codigo: "CR-RLP_Interiorismo",
+        nombre: "Terraza Principal",
+        estatus: "Sin empezar",
+        trimestre: "Q3 2027",
+        meses: [0,0,0, 0,0,0, 1,1,1, 0,0,0],
+        alcance: "Propuesta de interiorismo y ambientación para terraza principal.",
+        siguiente: "Definir alcance/estilo con RR y arrancar levantamiento y diseño.",
+        palette: ["#45231D", "#8B5439"],
+        customImage: ""
+      },
+      {
+        id: 20,
+        sede: "CR-OCÑ",
+        sedeLabel: "Oficina Cañada · CR-OCÑ",
+        codigo: "CR-OCÑ_Mobiliario",
+        nombre: "Estación de Café-Sala de Juntas (Showroom CR)",
+        estatus: "Sin empezar",
+        trimestre: "Q2 2027",
+        meses: [0,0,0, 1,1,1, 0,0,0, 0,0,0],
+        alcance: "Diseño y fabricación de estación/mueble de café para sala de juntas en Showroom CR.",
+        siguiente: "Confirmar requerimientos con RR y arrancar diseño/cotización.",
+        palette: ["#4A2B20", "#8F5B3D"],
+        customImage: ""
+      },
+      {
+        id: 21,
+        sede: "CR-OCÑ",
+        sedeLabel: "Oficina Cañada · CR-OCÑ",
+        codigo: "CR-OCÑ_Interiorismo",
+        nombre: "Oficina RR",
+        estatus: "Por definir (Con propuesta)",
+        trimestre: "Pendiente RR",
+        meses: [0,0,0, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Propuesta de interiorismo para oficina de RR en Cañada (propuesta ya elaborada).",
+        siguiente: "RR: Revisar propuesta y definir si se aprueba para cotizar/ejecutar o requiere ajustes.",
+        palette: ["#3E1E22", "#844F3B"],
+        customImage: "Oficina RR.png"
+      },
+      {
+        id: 22,
+        sede: "CR-OCÑ",
+        sedeLabel: "Oficina Cañada · CR-OCÑ",
+        codigo: "CR-OCÑ_Proyecto técnico",
+        nombre: "Parque Bioflex",
+        estatus: "Por definir",
+        trimestre: "Pendiente RR",
+        meses: [0,0,0, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Remodelación de parque adoptado por Bioflex ubicado frente a la oficina de Casa Reyes; proyecto ejecutivo ya desarrollado y obra actualmente detenida.",
+        siguiente: "Esperar explicación y lineamientos de RR sobre el estatus del proyecto para definir si se retoma, ajusta o pausa.",
+        palette: ["#3B4736", "#6D7D62"],
+        customImage: "Parque Bioflex.png"
+      },
+      {
+        id: 23,
+        sede: "CR-RCS",
+        sedeLabel: "Rocallosas · CR-RCS",
+        codigo: "CR-RCS_Interiorismo",
+        nombre: "Gimnasio",
+        estatus: "Por definir (Con propuesta)",
+        trimestre: "Pendiente RR",
+        meses: [0,0,0, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Propuesta/adecuación de espacio para gimnasio en Rocallosas (propuesta ya elaborada).",
+        siguiente: "RR: Definir si se realiza en 2027 o se pospone/descarta.",
+        palette: ["#2E3336", "#5D686E"],
+        customImage: "Gimnasio.png"
+      },
+      {
+        id: 24,
+        sede: "CR-DE",
+        sedeLabel: "Desarrollos Estratégicos · CR-DE",
+        codigo: "CR-Desarrollos Estratégicos",
+        nombre: "Complejo Mixto Wellness & Corporativo",
+        estatus: "Por definir",
+        trimestre: "Pendiente RR",
+        meses: [0,0,0, 0,0,0, 0,0,0, 0,0,0],
+        alcance: "Desarrollo integral de complejo mixto wellness y corporativo.",
+        siguiente: "RR: Definir viabilidad, etapa en 2027 y momento para retomar.",
+        palette: ["#431D1F", "#8F5A3A"],
+        customImage: "Complejo Mixto Wellness & Corporativo.png"
+      }
+    ];
+
+    // =========================================================================
+    // UI STATE
+    // =========================================================================
+    let currentSlide = 0;
+    let activeSedeFilter = "ALL";
+    let activeBoardFilter = "ALL";
+    let activeGanttFilter = "ALL";
+
+    // =========================================================================
+    // BADGE & MEDIA HELPERS
+    // =========================================================================
+    function getQuarterBadge(q) {
+      if (q === "Q1 2027") return "bg-espresso text-bone";
+      if (q === "Q2 2027") return "bg-burgundy text-white";
+      if (q === "Q3 2027") return "bg-walnut text-white";
+      if (q === "Q4 2027") return "bg-olive text-white";
+      if (q === "Todo el año") return "bg-bronze text-white";
+      return "bg-cream text-burgundy border border-burgundy/30";
+    }
+
+    function getStatusBadge(status) {
+      if (status === "Actualizado" || status === "Cotizado") {
+        return "bg-olive/15 text-olive border-olive/35";
+      }
+      if (status === "En diseño" || status === "En cotización") {
+        return "bg-bronze/15 text-walnut border-bronze/35";
+      }
+      if (status.includes("Por definir")) {
+        return "bg-burgundy/10 text-burgundy border-burgundy/30";
+      }
+      return "bg-cream text-muted border-sand";
+    }
+
+    function renderProjectMedia(project) {
+      if (project.customImage) {
+        return `<img src="${project.customImage}" alt="${project.nombre}" class="w-full h-full object-cover" />`;
+      }
+      const [c1, c2] = project.palette || ["#431D1F", "#8F5A3A"];
+      return `
+        <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, ${c1} 0%, ${c2} 100%);">
+          <svg viewBox="0 0 240 120" class="w-36 h-20 opacity-20" fill="none" stroke="#FAF7F4" stroke-width="1.2">
+            <rect x="24" y="20" width="192" height="80" />
+            <line x1="24" y1="60" x2="216" y2="60" />
+            <line x1="120" y1="20" x2="120" y2="100" />
+            <circle cx="120" cy="60" r="22" />
+          </svg>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SLIDE RENDERERS (01 TO 08)
+    // =========================================================================
+
+    // SLIDE 01: PORTADA (#431D1F, PLAYFAIR DISPLAY SC BOLD, BIOFLEX / CASA REYES)
+    function renderSlide01() {
+      return `
+        <section class="slide-anim w-full min-h-[68vh] sm:min-h-[72vh] rounded-2xl bg-burgundy flex flex-col justify-between items-center px-6 py-12 sm:py-16 text-center shadow-sm">
+          <div class="h-4"></div>
+
+          <div class="max-w-4xl mx-auto">
+            <h1 class="cover-title">PLAN DE ACCIÓN 2027</h1>
+            <p class="cover-subtitle">ARQUITECTURA E INTERIORISMO</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 mt-10">
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <div class="flex items-center justify-center h-9 sm:h-11">
+                <img
+                  src="${BRAND_LOGOS.bioflex}"
+                  alt="Bioflex"
+                  class="h-full w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span style="display:none;" class="items-center text-white font-sans font-bold text-lg sm:text-xl tracking-tight">
+                  bioflex
+                </span>
+              </div>
+
+              <span class="text-stonewarm/75 text-2xl sm:text-3xl font-light select-none">/</span>
+
+              <div class="flex items-center justify-center h-9 sm:h-11">
+                <img
+                  src="${BRAND_LOGOS.casaReyes}"
+                  alt="Casa Reyes"
+                  class="h-full w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span style="display:none;" class="items-center font-display font-bold text-base sm:text-lg tracking-[0.16em] text-terracotta uppercase">
+                  CASA REYES
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // SLIDE 02: VOCACIÓN Y ALCANCES DEL ÁREA (SOLO LECTURA)
+    function renderSlide02() {
+      return `
+        <section class="slide-anim space-y-6">
+          <div class="border-b border-sand pb-4">
+            <p class="slide-eyebrow">02 · ÁREA DE ARQUITECTURA E INTERIORISMO</p>
+            <h2 class="slide-heading">VOCACIÓN Y ALCANCES DEL ÁREA</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            ${AREA_PILLARS.map(pillar => `
+              <article class="bg-bone border border-sand/90 rounded-2xl p-6 min-h-[260px] sm:min-h-[340px] flex flex-col justify-between shadow-2xs">
+                <div class="space-y-3">
+                  <h3 class="text-base sm:text-lg font-bold text-espresso leading-snug">
+                    ${pillar.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                    ${pillar.summary}
+                  </p>
+                </div>
+
+                <div class="pt-6">
+                  <span class="card-numeral">${pillar.num}</span>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    // SLIDE 03: ALCANCES POR SEDE / UBICACIÓN (24 PROJECTS)
+    function renderSlide03() {
+      const filters = [
+        { key: "ALL", label: "Todos (24)" },
+        { key: "BFX", label: "Bioflex · BFX (15)" },
+        { key: "CR-RLP", label: "Rancho La Patiña · CR-RLP (4)" },
+        { key: "CR-OCÑ", label: "Oficina Cañada · CR-OCÑ (3)" },
+        { key: "CR-RCS", label: "Rocallosas · CR-RCS (1)" },
+        { key: "CR-DE", label: "Desarrollos Estratégicos · CR-DE (1)" },
+        { key: "PENDIENTE_RR", label: "Pendiente RR (6)" }
+      ];
+
+      const list = PROJECTS.filter(p => {
+        if (activeSedeFilter === "ALL") return true;
+        if (activeSedeFilter === "PENDIENTE_RR") return p.trimestre === "Pendiente RR";
+        return p.sede === activeSedeFilter;
+      });
+
+      return `
+        <section class="slide-anim space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-sand pb-4">
+            <div>
+              <p class="slide-eyebrow">03 · ÁREA DE ARQUITECTURA E INTERIORISMO</p>
+              <h2 class="slide-heading">ALCANCES POR SEDE / UBICACIÓN</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-[11px]">
+              <span class="px-3 py-1 rounded-full bg-espresso text-bone font-semibold">24 proyectos</span>
+              <span class="px-3 py-1 rounded-full bg-olive/15 text-olive border border-olive/30 font-semibold">10 en gestión / avance</span>
+              <span class="px-3 py-1 rounded-full bg-cream text-ink border border-sand font-semibold">14 sin empezar / por definir</span>
+              <span class="px-3 py-1 rounded-full bg-burgundy/10 text-burgundy border border-burgundy/25 font-semibold">6 Pendiente RR</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${filters.map(f => `
+              <button
+                type="button"
+                onclick="setSedeFilter('${f.key}')"
+                class="px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  activeSedeFilter === f.key
+                    ? "bg-espresso text-bone"
+                    : "bg-bone border border-sand text-ink hover:bg-cream"
+                }"
+              >
+                ${f.label}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 max-h-[54vh] overflow-y-auto soft-scroll pr-1">
+            ${list.map(p => `
+              <div
+                onclick="openProjectModal(${p.id})"
+                class="bg-bone border border-sand/90 rounded-2xl p-4 hover:border-burgundy/60 transition-colors cursor-pointer flex flex-col justify-between"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-md bg-cream text-walnut truncate">
+                      ${p.codigo}
+                    </span>
+                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 ${getQuarterBadge(p.trimestre)}">
+                      ${p.trimestre}
+                    </span>
+                  </div>
+                  <h3 class="text-sm sm:text-base font-bold text-espresso leading-snug mb-1.5">
+                    ${p.nombre}
+                  </h3>
+                  <p class="text-xs text-muted line-clamp-2 leading-relaxed">
+                    ${p.alcance}
+                  </p>
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-sand/60 flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-medium px-2 py-0.5 rounded-full border ${getStatusBadge(p.estatus)}">
+                    ${p.estatus}
+                  </span>
+                  <span class="text-[11px] font-semibold text-burgundy">Ver detalle →</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    // SLIDE 04: TABLERO VISUAL DE PROYECTOS 2027 (SOLO LECTURA, SIN BOTONES DE CARGA)
+    function renderSlide04() {
+      const filters = [
+        { key: "ALL", label: "Todos (24)" },
+        { key: "BFX", label: "Bioflex (15)" },
+        { key: "CR-RLP", label: "Rancho La Patiña (4)" },
+        { key: "CR-OCÑ", label: "Oficina Cañada (3)" },
+        { key: "OTHER", label: "Rocallosas & Estratégicos (2)" }
+      ];
+
+      const list = PROJECTS
+        .filter(p => {
+          if (activeBoardFilter === "ALL") return true;
+          if (activeBoardFilter === "OTHER") return p.sede === "CR-RCS" || p.sede === "CR-DE";
+          return p.sede === activeBoardFilter;
+        })
+        .slice()
+        .sort((a, b) => {
+          const aHasImg = a.customImage ? 1 : 0;
+          const bHasImg = b.customImage ? 1 : 0;
+          if (aHasImg !== bHasImg) return bHasImg - aHasImg;
+          return a.id - b.id;
+        });
+
+      return `
+        <section class="slide-anim space-y-5">
+          <div class="border-b border-sand pb-4">
+            <p class="slide-eyebrow">04 · REPRESENTACIÓN GRÁFICA POR PROYECTO</p>
+            <h2 class="slide-heading">TABLERO VISUAL DE PROYECTOS 2027</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${filters.map(f => `
+              <button
+                type="button"
+                onclick="setBoardFilter('${f.key}')"
+                class="px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                  activeBoardFilter === f.key
+                    ? "bg-burgundy text-white"
+                    : "bg-bone border border-sand text-ink hover:bg-cream"
+                }"
+              >
+                ${f.label}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Borderless image tiles with only project title and location overlay -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 max-h-[54vh] overflow-y-auto soft-scroll pr-1">
+            ${list.map(p => `
+              <div
+                onclick="openProjectModal(${p.id})"
+                class="relative h-44 w-full overflow-hidden cursor-pointer select-none"
+              >
+                ${renderProjectMedia(p)}
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent flex flex-col justify-end p-3.5">
+                  <span class="text-[10px] font-semibold uppercase tracking-widest text-stonewarm">
+                    ${p.sedeLabel}
+                  </span>
+                  <h3 class="text-sm font-bold text-white leading-snug">
+                    ${p.nombre}
+                  </h3>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    // SLIDE 05: CRONOGRAMA DE GANTT POR TRIMESTRE
+    function renderSlide05() {
+      const filters = ["ALL", "Todo el año", "Q1 2027", "Q2 2027", "Q3 2027", "Q4 2027", "Pendiente RR"];
+      const months = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+      const monthlyTotals = [7, 7, 7, 6, 6, 6, 5, 5, 5, 3, 3, 3];
+
+      const list = activeGanttFilter === "ALL"
+        ? PROJECTS
+        : PROJECTS.filter(p => p.trimestre === activeGanttFilter);
+
+      function barColor(q) {
+        if (q === "Todo el año") return "bg-bronze";
+        if (q === "Q1 2027") return "bg-espresso";
+        if (q === "Q2 2027") return "bg-burgundy";
+        if (q === "Q3 2027") return "bg-walnut";
+        if (q === "Q4 2027") return "bg-olive";
+        return "bg-transparent";
+      }
+
+      return `
+        <section class="slide-anim space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 border-b border-sand pb-4">
+            <div>
+              <p class="slide-eyebrow">05 · ÁREA DE ARQUITECTURA E INTERIORISMO</p>
+              <h2 class="slide-heading">CRONOGRAMA DE GANTT POR TRIMESTRE</h2>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5">
+              ${filters.map(q => `
+                <button
+                  type="button"
+                  onclick="setGanttFilter('${q}')"
+                  class="px-2.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                    activeGanttFilter === q
+                      ? "bg-espresso text-bone"
+                      : "bg-bone border border-sand text-ink hover:bg-cream"
+                  }"
+                >
+                  ${q === "ALL" ? "Todos (24)" : q}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="bg-bone border border-sand rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto max-h-[52vh] soft-scroll">
+              <table class="w-full min-w-[820px] border-collapse text-left">
+                <thead class="sticky top-0 z-20 bg-espresso text-bone text-[11px]">
+                  <tr>
+                    <th class="py-2.5 px-3 font-semibold w-64 border-r border-bone/15">Proyecto / Área</th>
+                    <th class="py-2.5 px-2.5 font-semibold w-28 text-center border-r border-bone/15">Trimestre</th>
+                    <th colspan="3" class="py-1.5 text-center border-r border-bone/15 bg-espresso">Q1 2027</th>
+                    <th colspan="3" class="py-1.5 text-center border-r border-bone/15 bg-burgundy">Q2 2027</th>
+                    <th colspan="3" class="py-1.5 text-center border-r border-bone/15 bg-walnut">Q3 2027</th>
+                    <th colspan="3" class="py-1.5 text-center bg-olive">Q4 2027</th>
+                  </tr>
+                  <tr class="bg-ink text-stonewarm text-[10px]">
+                    <th class="py-1 px-3 border-r border-bone/10">Nomenclatura y espacio</th>
+                    <th class="py-1 px-2 text-center border-r border-bone/10">Ventana</th>
+                    ${months.map(m => `<th class="py-1 text-center w-10 border-r border-bone/10 last:border-r-0">${m}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-sand/60 text-xs">
+                  ${list.map(p => `
+                    <tr onclick="openProjectModal(${p.id})" class="hover:bg-alabaster cursor-pointer transition-colors">
+                      <td class="py-2 px-3 border-r border-sand/60">
+                        <div class="font-semibold text-espresso truncate max-w-[235px]">${p.nombre}</div>
+                        <div class="text-[10px] text-muted">${p.codigo}</div>
+                      </td>
+                      <td class="py-2 px-2 text-center border-r border-sand/60">
+                        <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full ${getQuarterBadge(p.trimestre)}">
+                          ${p.trimestre}
+                        </span>
+                      </td>
+                      ${p.meses.map(active => `
+                        <td class="p-1 border-r border-sand/40 last:border-r-0">
+                          ${active ? `<div class="h-4 rounded-sm ${barColor(p.trimestre)}"></div>` : ""}
+                        </td>
+                      `).join("")}
+                    </tr>
+                  `).join("")}
+                </tbody>
+                <tfoot class="sticky bottom-0 bg-cream border-t-2 border-espresso text-[11px] font-bold text-espresso">
+                  <tr>
+                    <td colspan="2" class="py-2 px-3 text-right border-r border-sand">Total Proyectos Activos por Mes:</td>
+                    ${monthlyTotals.map(t => `<td class="py-2 text-center border-r border-sand/60 last:border-r-0">${t}</td>`).join("")}
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // SLIDE 06: MASTER PLAN 2027 (SOLO LECTURA)
+    function renderSlide06() {
+      return `
+        <section class="slide-anim space-y-6">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand pb-5">
+            <div>
+              <p class="slide-eyebrow">06 · ÁREA DE ARQUITECTURA E INTERIORISMO</p>
+              <h2 class="slide-heading">MASTER PLAN 2027</h2>
+            </div>
+
+            <a
+              href="${MASTER_SHEET_URL}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-burgundy text-white text-xs sm:text-sm font-semibold hover:bg-espresso transition-colors shrink-0"
+            >
+              <span>Abrir en Google Sheets</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-espresso text-bone rounded-2xl p-5">
+              <span class="block text-[11px] uppercase tracking-wider text-stonewarm">Portafolio 2027</span>
+              <span class="font-display font-bold text-3xl sm:text-4xl mt-1 block">24</span>
+              <span class="text-xs text-stonewarm/80 mt-1 block">Proyectos totales</span>
+            </div>
+            <div class="bg-bone border border-sand rounded-2xl p-5">
+              <span class="block text-[11px] uppercase tracking-wider text-olive font-semibold">En Gestión / Avance</span>
+              <span class="font-display font-bold text-3xl sm:text-4xl text-espresso mt-1 block">10</span>
+              <span class="text-xs text-muted mt-1 block">Actualizados, en diseño o cotización</span>
+            </div>
+            <div class="bg-bone border border-sand rounded-2xl p-5">
+              <span class="block text-[11px] uppercase tracking-wider text-walnut font-semibold">Sin Empezar / Por Definir</span>
+              <span class="font-display font-bold text-3xl sm:text-4xl text-espresso mt-1 block">14</span>
+              <span class="text-xs text-muted mt-1 block">Programados Q1–Q4 y Pendiente RR</span>
+            </div>
+            <div class="bg-bone border border-sand rounded-2xl p-5">
+              <span class="block text-[11px] uppercase tracking-wider text-burgundy font-semibold">Pendiente RR</span>
+              <span class="font-display font-bold text-3xl sm:text-4xl text-burgundy mt-1 block">6</span>
+              <span class="text-xs text-muted mt-1 block">Sujetos a definición de dirección</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-bone border border-sand rounded-2xl p-6 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-burgundy">Plan de Acción 2027</span>
+              <h3 class="text-lg font-bold text-espresso">Matriz de 24 Proyectos</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Registro de sede, nomenclatura, estatus, trimestre, alcance y definición pendiente con RR.
+              </p>
+            </div>
+            <div class="bg-bone border border-sand rounded-2xl p-6 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-walnut">Cronograma Gantt</span>
+              <h3 class="text-lg font-bold text-espresso">Planeación Mensual</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Distribución mensual de enero a diciembre (7 / 6 / 5 / 3 proyectos activos) y bloque aislado de Pendiente RR.
+              </p>
+            </div>
+            <div class="bg-bone border border-sand rounded-2xl p-6 space-y-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-olive">Tablero Kanban</span>
+              <h3 class="text-lg font-bold text-espresso">Seguimiento por Trimestre</h3>
+              <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                Herramienta en Google Sheets para documentar la operación y actividades específicas de cada trimestre.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // SLIDE 07: DEFINICIONES CLAVE CON DIRECCIÓN (RR)
+    function renderSlide07() {
+      const blocks = [
+        {
+          badge: "Q1 2027 · Cierres y Arranque",
+          title: "Autorizaciones Inmediatas",
+          items: [
+            "3er Nivel - Cocineta (BFX): autorizar presupuesto y fecha de ejecución.",
+            "Oficina RR y Terraza (BFX): cerrar cotizaciones pendientes y autorizar ejecución.",
+            "Mantenimiento de oficinas Agriflex (BFX): autorizar limpieza e impermeabilización por goteras en azotea y domos."
+          ]
+        },
+        {
+          badge: "Pendiente RR · 3 Proyectos",
+          title: "Propuestas Elaboradas por Revisar",
+          items: [
+            "Aduana Producción (BFX): revisar propuesta existente y definir paso a cotización.",
+            "Oficina RR (CR-OCÑ): revisar propuesta elaborada y aprobar para cotizar/ejecutar.",
+            "Gimnasio (CR-RCS): definir si se ejecuta en 2027 o se pospone/descarta."
+          ]
+        },
+        {
+          badge: "Pendiente RR · 3 Proyectos",
+          title: "Definiciones Estratégicas y Reactivación de Obra",
+          items: [
+            "Parque Bioflex (CR-OCÑ): recibir lineamientos de RR sobre estatus de obra detenida frente a Casa Reyes.",
+            "Edificio TH - Proyecto técnico e interiorismo (BFX): definir fecha o condición para retomar obra detenida.",
+            "Complejo Mixto Wellness & Corporativo (CR-DE): definir viabilidad, etapa en 2027 y momento para retomar."
+          ]
+        }
+      ];
+
+      return `
+        <section class="slide-anim space-y-6">
+          <div class="border-b border-sand pb-5">
+            <p class="slide-eyebrow">07 · ÁREA DE ARQUITECTURA E INTERIORISMO</p>
+            <h2 class="slide-heading">DEFINICIONES CLAVE CON DIRECCIÓN (RR)</h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            ${blocks.map(b => `
+              <article class="bg-bone border border-sand rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <span class="inline-block text-[11px] font-semibold px-3 py-1 rounded-full bg-cream text-burgundy mb-3">
+                    ${b.badge}
+                  </span>
+                  <h3 class="text-lg font-bold text-espresso mb-3 leading-snug">
+                    ${b.title}
+                  </h3>
+                  <ul class="space-y-2.5 text-xs sm:text-sm text-ink/90">
+                    ${b.items.map(item => `
+                      <li class="flex items-start gap-2">
+                        <span class="w-1.5 h-1.5 rounded-full bg-bronze mt-1.5 shrink-0"></span>
+                        <span>${item}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    // SLIDE 08: CONTRAPORTADA (#8f5a3a BACKGROUND, 50% TEXT OPACITY)
+    function renderSlide08() {
+      return `
+        <section style="background-color: #8f5a3a;" class="slide-anim w-full min-h-[68vh] sm:min-h-[72vh] rounded-2xl flex flex-col justify-between items-center px-6 py-12 sm:py-16 text-center shadow-sm">
+          <div class="h-4"></div>
+
+          <div class="max-w-4xl mx-auto opacity-50">
+            <h2 class="cover-title">PLAN DE ACCIÓN 2027</h2>
+            <p class="cover-subtitle">ARQUITECTURA E INTERIORISMO</p>
+          </div>
+
+          <div class="flex flex-col items-center gap-3 mt-10 opacity-50">
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <div class="flex items-center justify-center h-9 sm:h-11">
+                <img
+                  src="${BRAND_LOGOS.bioflex}"
+                  alt="Bioflex"
+                  class="h-full w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span style="display:none;" class="items-center text-white font-sans font-bold text-lg sm:text-xl tracking-tight">
+                  bioflex
+                </span>
+              </div>
+
+              <span class="text-stonewarm text-2xl sm:text-3xl font-light select-none">/</span>
+
+              <div class="flex items-center justify-center h-9 sm:h-11">
+                <img
+                  src="${BRAND_LOGOS.casaReyes}"
+                  alt="Casa Reyes"
+                  class="h-full w-auto object-contain"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                />
+                <span style="display:none;" class="items-center font-display font-bold text-base sm:text-lg tracking-[0.16em] text-terracotta uppercase">
+                  CASA REYES
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // NAVIGATION, FILTERS & MODAL (SOLO LECTURA)
+    // =========================================================================
+    const SLIDE_RENDERERS = [
+      renderSlide01,
+      renderSlide02,
+      renderSlide03,
+      renderSlide04,
+      renderSlide05,
+      renderSlide06,
+      renderSlide07,
+      renderSlide08
+    ];
+
+    function renderChrome() {
+      const numLabel = String(currentSlide + 1).padStart(2, "0");
+      const totalLabel = String(TOTAL_SLIDES).padStart(2, "0");
+      const text = `${numLabel} / ${totalLabel}`;
+
+      const counterEl = document.getElementById("slideCounter");
+      const mobileCounterEl = document.getElementById("mobileSlideCounter");
+      const barEl = document.getElementById("progressBar");
+      const dotsEl = document.getElementById("slideDots");
+
+      if (counterEl) counterEl.textContent = text;
+      if (mobileCounterEl) mobileCounterEl.textContent = text;
+      if (barEl) barEl.style.width = `${((currentSlide + 1) / TOTAL_SLIDES) * 100}%`;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) => `
+          <button
+            type="button"
+            onclick="goToSlide(${i})"
+            aria-label="Ir a diapositiva ${i + 1}"
+            class="h-2.5 rounded-full transition-all cursor-pointer ${
+              i === currentSlide ? "w-6 bg-burgundy" : "w-2.5 bg-sand hover:bg-bronze"
+            }"
+          ></button>
+        `).join("");
+      }
+    }
+
+    function renderStage() {
+      renderChrome();
+      const stage = document.getElementById("slideStage");
+      if (!stage) return;
+      const fn = SLIDE_RENDERERS[currentSlide] || renderSlide01;
+      stage.innerHTML = fn();
+    }
+
+    function goToSlide(index) {
+      if (index < 0 || index >= TOTAL_SLIDES) return;
+      currentSlide = index;
+      renderStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextSlide() {
+      if (currentSlide < TOTAL_SLIDES - 1) goToSlide(currentSlide + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) goToSlide(currentSlide - 1);
+    }
+
+    function setSedeFilter(key) {
+      activeSedeFilter = key;
+      renderStage();
+    }
+
+    function setBoardFilter(key) {
+      activeBoardFilter = key;
+      renderStage();
+    }
+
+    function setGanttFilter(key) {
+      activeGanttFilter = key;
+      renderStage();
+    }
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById("modalCode").textContent = project.codigo;
+      document.getElementById("modalTitle").textContent = project.nombre;
+      document.getElementById("modalLocation").textContent = project.sedeLabel;
+      document.getElementById("modalScope").textContent = project.alcance;
+      document.getElementById("modalNext").textContent = project.siguiente;
+
+      const qEl = document.getElementById("modalQuarter");
+      qEl.className = `text-xs font-semibold px-3 py-1 rounded-full ${getQuarterBadge(project.trimestre)}`;
+      qEl.textContent = project.trimestre;
+
+      const sEl = document.getElementById("modalStatus");
+      sEl.className = `text-xs font-semibold px-3 py-1 rounded-full border ${getStatusBadge(project.estatus)}`;
+      sEl.textContent = project.estatus;
+
+      document.getElementById("modalMediaBox").innerHTML = renderProjectMedia(project);
+
+      const modal = document.getElementById("projectModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById("projectModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // Keyboard & touch swipe support
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeProjectModal();
+      if (e.key === "ArrowRight") nextSlide();
+      if (e.key === "ArrowLeft") prevSlide();
+    });
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    document.addEventListener("touchstart", e => {
+      if (!e.touches || !e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener("touchend", e => {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderStage();
+    });
+  </script>
+</body>
+</html>
